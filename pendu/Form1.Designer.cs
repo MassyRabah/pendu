@@ -36,20 +36,21 @@ namespace pendu
             lblLettresTestees = new Label();
             btnRejouer = new Button();
             picPendu = new PictureBox();
+            lblResultat = new Label();
             ((System.ComponentModel.ISupportInitialize)picPendu).BeginInit();
             SuspendLayout();
-            //
+            // 
             // label1
-            //
+            // 
             label1.AutoSize = true;
             label1.Location = new Point(12, 12);
             label1.Name = "label1";
-            label1.Size = new Size(82, 15);
+            label1.Size = new Size(80, 15);
             label1.TabIndex = 0;
             label1.Text = "Mot à deviner";
-            //
+            // 
             // txtMot
-            //
+            // 
             txtMot.Font = new Font("Courier New", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtMot.Location = new Point(12, 32);
             txtMot.MaxLength = 15;
@@ -57,18 +58,18 @@ namespace pendu
             txtMot.Size = new Size(260, 29);
             txtMot.TabIndex = 1;
             txtMot.KeyPress += txtMot_KeyPress;
-            //
+            // 
             // label2
-            //
+            // 
             label2.AutoSize = true;
             label2.Location = new Point(12, 80);
             label2.Name = "label2";
-            label2.Size = new Size(87, 15);
+            label2.Size = new Size(81, 15);
             label2.TabIndex = 2;
             label2.Text = "Lettres testées";
-            //
+            // 
             // cboLettre
-            //
+            // 
             cboLettre.DropDownStyle = ComboBoxStyle.DropDownList;
             cboLettre.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboLettre.FormattingEnabled = true;
@@ -76,9 +77,9 @@ namespace pendu
             cboLettre.Name = "cboLettre";
             cboLettre.Size = new Size(60, 26);
             cboLettre.TabIndex = 3;
-            //
+            // 
             // btnTester
-            //
+            // 
             btnTester.Location = new Point(80, 99);
             btnTester.Name = "btnTester";
             btnTester.Size = new Size(75, 28);
@@ -86,17 +87,17 @@ namespace pendu
             btnTester.Text = "TEST";
             btnTester.UseVisualStyleBackColor = true;
             btnTester.Click += btnTester_Click;
-            //
+            // 
             // lblLettresTestees
-            //
+            // 
             lblLettresTestees.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblLettresTestees.Location = new Point(12, 140);
             lblLettresTestees.Name = "lblLettresTestees";
             lblLettresTestees.Size = new Size(270, 30);
             lblLettresTestees.TabIndex = 5;
-            //
+            // 
             // btnRejouer
-            //
+            // 
             btnRejouer.Location = new Point(12, 240);
             btnRejouer.Name = "btnRejouer";
             btnRejouer.Size = new Size(100, 35);
@@ -104,9 +105,9 @@ namespace pendu
             btnRejouer.Text = "Rejouer";
             btnRejouer.UseVisualStyleBackColor = true;
             btnRejouer.Click += btnRejouer_Click;
-            //
+            // 
             // picPendu
-            //
+            // 
             picPendu.BorderStyle = BorderStyle.FixedSingle;
             picPendu.Location = new Point(295, 25);
             picPendu.Name = "picPendu";
@@ -114,12 +115,22 @@ namespace pendu
             picPendu.SizeMode = PictureBoxSizeMode.StretchImage;
             picPendu.TabIndex = 7;
             picPendu.TabStop = false;
-            //
+            // 
+            // lblResultat
+            // 
+            lblResultat.AutoSize = true;
+            lblResultat.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblResultat.Location = new Point(162, 240);
+            lblResultat.Name = "lblResultat";
+            lblResultat.Size = new Size(0, 30);
+            lblResultat.TabIndex = 8;
+            // 
             // Form1
-            //
+            // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(560, 295);
+            Controls.Add(lblResultat);
             Controls.Add(picPendu);
             Controls.Add(btnRejouer);
             Controls.Add(lblLettresTestees);
@@ -146,5 +157,6 @@ namespace pendu
         private Label lblLettresTestees;
         private Button btnRejouer;
         private PictureBox picPendu;
+        private Label lblResultat;
     }
 }

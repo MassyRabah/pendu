@@ -9,6 +9,8 @@ namespace pendu
         // Globale car elle sert dans txtMot_KeyPress, Joueur2 et btnTester_Click.
         private string motSecret;
 
+        private int nbrErreurs = 0;
+
         public Form1()
         {
             InitializeComponent();
@@ -27,6 +29,8 @@ namespace pendu
             lblLettresTestees.Text = "";
             ChoixDesLettres();
             txtMot.Focus();
+            nbrErreurs = 0;
+            lblResultat.Text = "";
         }
 
         /// <summary>
@@ -114,6 +118,7 @@ namespace pendu
         private void btnTester_Click(object sender, EventArgs e)
         {
             char lettre = (char)cboLettre.SelectedItem;
+            bool trouve = false;
 
             // remplace chaque tiret par la lettre, à toutes ses positions
             for (int k = 0; k < motSecret.Length; k++)
@@ -122,7 +127,14 @@ namespace pendu
                 {
                     txtMot.Text = txtMot.Text.Remove(k, 1);
                     txtMot.Text = txtMot.Text.Insert(k, lettre.ToString());
+                    trouve = true;
                 }
+            }
+
+            if (trouve == false)
+            {
+                nbrErreurs++;
+                picPendu.Image = (Image)Properties.Resources.ResourceManager.GetObject("pendu" + nbrErreurs.ToString());
             }
 
             // garde une trace de la lettre et l'enlève de la liste
@@ -133,6 +145,20 @@ namespace pendu
             if (cboLettre.Items.Count > 0)
             {
                 cboLettre.SelectedIndex = 0;
+            }
+
+            if (nbrErreurs == 10)
+            {
+                txtMot.Text = motSecret;
+                lblResultat.Text = "PERDU";
+                btnTester.Enabled = false;
+                cboLettre.Enabled = false;
+            }
+            else if (txtMot.Text.IndexOf("-") == -1)
+            {
+                lblResultat.Text = "GAGNÉ";
+                btnTester.Enabled = false;
+                cboLettre.Enabled = false;
             }
         }
 
